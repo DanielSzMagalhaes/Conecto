@@ -1,105 +1,140 @@
-Connecto
-========
+# accepts
 
-O projeto Connceto consiste na criação de um site inovador com a proposta de conectar artistas, casas de shows e organizadores de eventos de forma mais eficiente e acessível. Este projeto visa ser uma versão aprimorada de plataformas existentes, como o aplicativo "Sympla", oferecendo recursos adicionais para facilitar a contratação de artistas e a organização de eventos.
+[![NPM Version][npm-version-image]][npm-url]
+[![NPM Downloads][npm-downloads-image]][npm-url]
+[![Node.js Version][node-version-image]][node-version-url]
+[![Build Status][github-actions-ci-image]][github-actions-ci-url]
+[![Test Coverage][coveralls-image]][coveralls-url]
 
+Higher level content negotiation based on [negotiator](https://www.npmjs.com/package/negotiator).
+Extracted from [koa](https://www.npmjs.com/package/koa) for general use.
 
-O principal objetivo do projeto é criar uma plataforma digital que funcione como uma ponte entre artistas e empresas de eventos (casas de shows, organizadores, festivais, etc.). A plataforma permitirá que os artistas se apresentem de forma acessível para possíveis contratantes, enquanto as casas de shows e outros organizadores de eventos possam encontrar e contratar artistas adequados de maneira mais prática.
+In addition to negotiator, it allows:
 
+- Allows types as an array or arguments list, ie `(['text/html', 'application/json'])`
+  as well as `('text/html', 'application/json')`.
+- Allows type shorthands such as `json`.
+- Returns `false` when no types match
+- Treats non-existent headers as `*`
 
-Atualmente, plataformas como o "Sympla" oferecem funcionalidades que permitem a compra de ingressos para eventos, mas não focam diretamente na contratação de artistas para shows. A carência de uma ferramenta especializada para essa conexão direta e eficiente foi o que motivou a criação deste projeto. A ideia é suprir essa lacuna no mercado e oferecer uma experiência mais personalizada tanto para artistas quanto para organizadores de eventos, trazendo benefícios como:
+## Installation
 
+This is a [Node.js](https://nodejs.org/en/) module available through the
+[npm registry](https://www.npmjs.com/). Installation is done using the
+[`npm install` command](https://docs.npmjs.com/getting-started/installing-npm-packages-locally):
 
-## Tecnologias
+```sh
+$ npm install accepts
+```
 
-* Node.js com Express para gerenciar as requisições e autenticação dos usuários.
-* SQLite para armazenar informações sobre artistas, casas de shows e eventos.
+## API
 
-A interface foi pensada para ser intuitiva e de fácil navegação, com layouts dinâmicos e opções de filtro para facilitar a busca por artistas e eventos.
+```js
+var accepts = require('accepts')
+```
 
-## Funcionalidades do Sistema
+### accepts(req)
 
-1. **Cadastro de Usuários**: Registro de artistas e organizadores com validação de dados
-2. **Login Seguro**: Autenticação com JWT (JSON Web Tokens)
-3. **Middleware de Proteção**: Rotas protegidas que exigem autenticação
-4. **Logout**: Encerramento seguro de sessão
-5. **Criação de Perfil de Artistas**: Cadastro completo com informações pessoais e profissionais
-6. **Portfólio Musical**: Upload e gerenciamento de músicas, fotos e vídeos
-7. **Definição de Preços**: Configuração de valores para diferentes tipos de apresentações
-8. **Gêneros Musicais**: Seleção e categorização por estilos musicais
-9. **Disponibilidade**: Calendário de datas disponíveis para shows
-10. **Sistema de Avaliações**: Recebimento e exibição de avaliações de organizadores
-11. **Cadastro Empresarial**: Registro de casas de shows, produtoras e organizadores
-12. **Informações de Contato**: Telefone, email e site para comunicação
-13. **Tipos de Eventos**: Especificação dos tipos de eventos que organizam
-14. **Capacidade Máxima**: Definição da capacidade dos locais de eventos
-15. **Histórico de Eventos**: Registro de eventos anteriores organizados
-16. **Busca por Nome**: Localização de artistas pelo nome ou nome artístico
-17. **Filtro por Gênero**: Busca de artistas por estilo musical específico
-18. **Filtro por Preço**: Busca dentro de faixas de preço estabelecidas
-19. **Filtro por Avaliação**: Ordenação por classificação dos artistas
-20. **Busca Avançada**: Combinação de múltiplos critérios de busca
-21. **Criação de Eventos**: Cadastro de novos eventos com detalhes completos
-22. **Edição de Eventos**: Modificação de informações de eventos existentes
-23. **Publicação de Eventos**: Divulgação de eventos para artistas
-24. **Eventos Simples**: Criação de eventos únicos e independentes
-25. **Festivais Compostos**: Criação de eventos com múltiplas apresentações
-26. **Calendário de Eventos**: Visualização cronológica de eventos
-27. **Candidatura a Eventos**: Artistas podem se candidatar a eventos publicados
-28. **Gerenciamento de Candidaturas**: Organizadores visualizam e gerenciam candidaturas
-29. **Status de Candidaturas**: Acompanhamento do status (pendente, aceita, rejeitada)
-30. **Histórico de Candidaturas**: Registro completo de todas as candidaturas
-31. **Geração de Contratos**: Criação automática de contratos após aceitação
-32. **Gerenciamento de Contratos**: Visualização e controle de contratos ativos
-33. **Status de Contratos**: Acompanhamento (pendente, confirmado, finalizado)
-34. **Filtros de Contratos**: Organização por status e data
-35. **Histórico Contratual**: Registro de todos os contratos realizados
-36. **Notificações por Email**: Envio automático de emails para eventos importantes
-37. **Notificações SMS**: Alertas via mensagem de texto
-38. **Notificações de Novos Eventos**: Alertas quando novos eventos são publicados
-39. **Notificações de Candidaturas**: Avisos sobre novas candidaturas recebidas
-40. **Notificações de Contratos**: Alertas sobre mudanças de status em contratos
-41. **Artistas Premium**: Perfis destacados com recursos adicionais
-42. **Artistas Verificados**: Selo de verificação para artistas autenticados
-43. **Destaque em Buscas**: Posicionamento privilegiado nos resultados
-44. **Recursos Exclusivos**: Acesso a funcionalidades especiais
-45. **Dashboard do Artista**: Visão geral de candidaturas, contratos e perfil
-46. **Dashboard do Organizador**: Controle de eventos, candidaturas e contratos
-47. **Estatísticas**: Métricas de desempenho e engajamento
-48. **Relatórios**: Geração de relatórios de atividades
-49. **Strategy Pattern**: Diferentes estratégias de busca (por nome, gênero)
-50. **Decorator Pattern**: Decoração de perfis com funcionalidades premium
-51. **Composite Pattern**: Estrutura hierárquica para eventos e festivais
-52. **Observer Pattern**: Sistema de notificações automáticas
-53. **Validação de Dados**: Verificação de integridade dos dados inseridos
-54. **Proteção CSRF**: Prevenção contra ataques Cross-Site Request Forgery
-55. **Sanitização de Inputs**: Limpeza de dados para prevenir XSS
-56. **Criptografia de Senhas**: Hash seguro das senhas dos usuários
+Create a new `Accepts` object for the given `req`.
 
-O projeto visa atingir um público diversificado, com a expectativa de melhorar a experiência de contratação de artistas e organizar eventos de forma mais eficiente. Espera-se que a plataforma consiga:
+#### .charset(charsets)
 
-> O desenvolvimento deste projeto representa um avanço significativo no mercado de contratação de artistas e organização de eventos. A plataforma proposta não só visa melhorar a visibilidade dos artistas e facilitar a contratação, mas também oferecer uma experiência única tanto para artistas quanto para organizadores de eventos. Com a implementação de funcionalidades inovadoras e uma interface amigável, espera-se que o projeto seja uma solução eficiente e acessível para as necessidades desse segmento.
+Return the first accepted charset. If nothing in `charsets` is accepted,
+then `false` is returned.
 
-## Arquitetura do Sistema
+#### .charsets()
 
-### Padrões de Design Utilizados
-- **Strategy**: Implementação de diferentes estratégias de busca
-- **Decorator**: Adição de funcionalidades premium aos perfis
-- **Composite**: Estrutura hierárquica para eventos compostos
-- **Observer**: Sistema de notificações automáticas
+Return the charsets that the request accepts, in the order of the client's
+preference (most preferred first).
 
-### Estrutura do Banco de Dados
-- **Usuários**: Artistas e organizadores com autenticação
-- **Eventos**: Informações completas de eventos e festivais
-- **Candidaturas**: Relacionamento entre artistas e eventos
-- **Contratos**: Gestão de acordos entre partes
+#### .encoding(encodings)
 
-## Diagrama de Classes
-O diagrama de classes do projeto foi gerado e está disponível em `docs/diagrams/class-diagram.svg` e `docs/diagrams/class-diagram.png`.
-Você pode regenerá-lo usando as instruções em `docs/diagrams/README.md`.
+Return the first accepted encoding. If nothing in `encodings` is accepted,
+then `false` is returned.
 
-## Como rodar
-1. Instalar o Node e NPM
-2. npm install
-3. npm run dev
-4. abrir o index.html no navegador
+#### .encodings()
+
+Return the encodings that the request accepts, in the order of the client's
+preference (most preferred first).
+
+#### .language(languages)
+
+Return the first accepted language. If nothing in `languages` is accepted,
+then `false` is returned.
+
+#### .languages()
+
+Return the languages that the request accepts, in the order of the client's
+preference (most preferred first).
+
+#### .type(types)
+
+Return the first accepted type (and it is returned as the same text as what
+appears in the `types` array). If nothing in `types` is accepted, then `false`
+is returned.
+
+The `types` array can contain full MIME types or file extensions. Any value
+that is not a full MIME types is passed to `require('mime-types').lookup`.
+
+#### .types()
+
+Return the types that the request accepts, in the order of the client's
+preference (most preferred first).
+
+## Examples
+
+### Simple type negotiation
+
+This simple example shows how to use `accepts` to return a different typed
+respond body based on what the client wants to accept. The server lists it's
+preferences in order and will get back the best match between the client and
+server.
+
+```js
+var accepts = require('accepts')
+var http = require('http')
+
+function app (req, res) {
+  var accept = accepts(req)
+
+  // the order of this list is significant; should be server preferred order
+  switch (accept.type(['json', 'html'])) {
+    case 'json':
+      res.setHeader('Content-Type', 'application/json')
+      res.write('{"hello":"world!"}')
+      break
+    case 'html':
+      res.setHeader('Content-Type', 'text/html')
+      res.write('<b>hello, world!</b>')
+      break
+    default:
+      // the fallback is text/plain, so no need to specify it above
+      res.setHeader('Content-Type', 'text/plain')
+      res.write('hello, world!')
+      break
+  }
+
+  res.end()
+}
+
+http.createServer(app).listen(3000)
+```
+
+You can test this out with the cURL program:
+```sh
+curl -I -H'Accept: text/html' http://localhost:3000/
+```
+
+## License
+
+[MIT](LICENSE)
+
+[coveralls-image]: https://badgen.net/coveralls/c/github/jshttp/accepts/master
+[coveralls-url]: https://coveralls.io/r/jshttp/accepts?branch=master
+[github-actions-ci-image]: https://badgen.net/github/checks/jshttp/accepts/master?label=ci
+[github-actions-ci-url]: https://github.com/jshttp/accepts/actions/workflows/ci.yml
+[node-version-image]: https://badgen.net/npm/node/accepts
+[node-version-url]: https://nodejs.org/en/download
+[npm-downloads-image]: https://badgen.net/npm/dm/accepts
+[npm-url]: https://npmjs.org/package/accepts
+[npm-version-image]: https://badgen.net/npm/v/accepts

@@ -1,0 +1,117 @@
+%% Class diagram for Conecto (plataforma-artistas-eventos)
+classDiagram
+    class Conta {
+        +int id
+        +string email
+        +blob senha_hash
+        +string provider
+        +string provider_id
+        +datetime created_at
+        +criar(email, senha)
+        +buscarPorEmail(email)
+        +buscarPorId(id)
+        +verificarSenha(senha, senhaHash)
+        +criarSocial(email, provider, providerId)
+    }
+
+    class Artista {
+        +int conta_id <<PK, FK:Conta.id>>
+        +string nome
+        +string descricao
+        +string[] generos
+        +criar(contaId, nome, descricao)
+        +buscarTodos()
+        +buscarPorId(id)
+        +atualizar(id, dados)
+        +adicionarGeneros(artistaId, generos)
+    }
+
+    class Organizador {
+        +int conta_id <<PK, FK:Conta.id>>
+        +string nome
+        +string descricao
+        +string telefone
+        +string email_contato
+        +string site
+        +string tipos_eventos
+        +int capacidade_maxima
+        +criar(contaId, nome, descricao)
+        +buscarTodos()
+        +buscarPorId(id)
+        +atualizar(id, dados)
+    }
+
+    class Evento {
+        +int id <<PK>>
+        +int organizador_id <<FK:Organizador.conta_id>>
+        +string nome
+        +string descricao
+        +string lugar
+        +string data
+        +string horario
+        +int ingressos_venda
+        +real preco_ingresso
+        +int ingressos_parceria
+        +int capacidade_total
+        +datetime created_at
+        +criar(organizadorId, dados)
+        +buscarTodos()
+        +buscarPorId(id)
+        +adicionarArtista(eventoId, artistaId)
+    }
+
+    class Genero {
+        +string nome <<PK>>
+        +buscarTodos()
+        +criar(nome)
+    }
+
+    class Candidatura {
+        +int id <<PK>>
+        +int evento_id <<FK:Evento.id>>
+        +int artista_id <<FK:Artista.conta_id>>
+        +string mensagem
+        +string status
+        +datetime created_at
+        +criar(eventoId, artistaId, mensagem)
+        +buscarPorEvento(eventoId)
+    }
+
+    class Contratacao {
+        +int id <<PK>>
+        +int organizador_id <<FK:Organizador.conta_id>>
+        +int artista_id <<FK:Artista.conta_id>>
+        +string data_evento
+        +string horario
+        +string local
+        +string duracao
+        +string publico_esperado
+        +string nome_contato
+        +string email_contato
+        +string telefone_contato
+        +string observacoes
+        +string status
+        +datetime created_at
+        +criar(organizadorId, artistaId, dados)
+        +buscarPorArtista(artistaId)
+    }
+
+    class Favorito {
+        +int organizador_id <<FK:Organizador.conta_id>>
+        +int artista_id <<FK:Artista.conta_id>>
+        +datetime created_at
+        +adicionar(organizadorId, artistaId)
+        +remover(organizadorId, artistaId)
+    }
+
+    %% Relations
+    Conta "1" <|-- "0..1" Artista : "um conta pode ser artista"
+    Conta "1" <|-- "0..1" Organizador : "um conta pode ser organizador"
+    Organizador "1" o-- "*" Evento : "organiza"
+    Evento "*" -- "*" Artista : evento_artista_m_n
+    Genero "*" -- "*" Artista : artista_genero_m_n
+    Evento "1" o-- "*" Candidatura : "recebe"
+    Artista "1" o-- "*" Candidatura : "envia"
+    Organizador "1" o-- "*" Contratacao : "inicia"
+    Artista "1" o-- "*" Contratacao : "recebe"
+    Organizador "*" -- "*" Artista : favorito_m_n
